@@ -1,0 +1,166 @@
+/* ARCHI UI — accordion / FAQ. */
+.ai-acc {
+  width: 100%;
+  max-width: 560px;
+  border-top: 1px solid var(--ai-border);
+  color: var(--ai-fg);
+}
+
+.ai-acc-item {
+  border-bottom: 1px solid var(--ai-border);
+}
+
+.ai-acc-heading {
+  margin: 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.ai-acc-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 18px 4px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ai-acc-trigger:focus-visible {
+  outline: 2px solid var(--ai-focus);
+  outline-offset: 2px;
+}
+
+.ai-acc-answer {
+  margin: 0;
+  padding: 0 4px 18px;
+  color: var(--ai-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Chevron used by the simple accordion. */
+.ai-acc-chev {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  transition: transform var(--ai-dur, 300ms) var(--ai-ease-out);
+}
+
+.ai-acc-chev svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ai-acc-item.is-open > .ai-acc-heading .ai-acc-chev {
+  transform: rotate(180deg);
+}
+
+/* Grid-row trick: animates height from 0fr to 1fr without measuring. */
+.ai-acc-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--ai-dur, 300ms) var(--ai-ease-out);
+}
+
+.ai-acc-panel.is-open {
+  grid-template-rows: 1fr;
+}
+
+.ai-acc-panel > div {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Rotating plus: the plus turns into a cross. */
+.ai-plus-icon {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  transition: transform var(--ai-dur, 300ms) var(--ai-ease-out);
+}
+
+.ai-plus-icon::before,
+.ai-plus-icon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  background: currentColor;
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+}
+
+.ai-plus-icon::before {
+  width: 16px;
+  height: 2px;
+}
+
+.ai-plus-icon::after {
+  width: 2px;
+  height: 16px;
+}
+
+.ai-acc-item.is-open .ai-plus-icon {
+  transform: rotate(135deg);
+  color: var(--ai-focus);
+}
+
+/* Split index: number on the left, question and answer on the right. */
+.ai-split-item {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  border-bottom: 1px solid var(--ai-border);
+}
+
+.ai-split-index {
+  padding-top: 22px;
+  color: var(--ai-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+}
+
+.ai-split-item.is-open .ai-split-index {
+  color: var(--ai-focus);
+}
+
+/* Glow: the open item gets a soft accent halo. */
+.ai-glow-item {
+  position: relative;
+  border-radius: 14px;
+  border-bottom: 0;
+  margin-bottom: 10px;
+  transition: box-shadow var(--ai-dur, 300ms) ease, background-color var(--ai-dur, 300ms) ease;
+}
+
+.ai-glow-item.is-open {
+  background: var(--ai-surface);
+  box-shadow: 0 0 0 1px var(--ai-accent), 0 10px 40px -12px var(--ai-accent);
+  box-shadow: 0 0 0 1px var(--ai-accent), 0 10px 40px -12px color-mix(in srgb, var(--ai-accent) calc(var(--ai-intensity, 0.6) * 100%), transparent);
+}
+
+.ai-glow-item .ai-acc-trigger {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.ai-glow-item .ai-acc-answer {
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+/* Stagger: sentences of the answer appear one after another. */
+.ai-stagger-line {
+  display: block;
+}

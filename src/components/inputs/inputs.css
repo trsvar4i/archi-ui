@@ -1,0 +1,206 @@
+/* ARCHI UI — inputs. */
+.ai-field-input {
+  width: 100%;
+  padding: 22px 16px 8px;
+  border: 1px solid var(--ai-border);
+  border-radius: var(--ai-radius, 14px);
+  background: var(--ai-surface);
+  color: var(--ai-fg);
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+  transition: border-color var(--ai-dur, 250ms) ease;
+}
+
+.ai-field-input:focus {
+  border-color: var(--ai-focus);
+}
+
+/* Floating label: placeholder=" " lets CSS detect whether the field holds a value. */
+.ai-field {
+  position: relative;
+  width: min(100%, 320px);
+}
+
+.ai-field > label {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ai-muted);
+  font-size: 16px;
+  pointer-events: none;
+  transform-origin: left center;
+  transition: top var(--ai-dur, 250ms) ease, font-size var(--ai-dur, 250ms) ease, color var(--ai-dur, 250ms) ease;
+}
+
+.ai-field-input:not(:placeholder-shown) + label,
+.ai-field:focus-within > label {
+  top: 12px;
+  transform: none;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ai-focus);
+}
+
+/* Glow focus: a soft coloured halo appears behind the field. */
+.ai-glow {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 320px);
+  border-radius: var(--ai-radius, 16px);
+}
+
+.ai-glow::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  z-index: -1;
+  border-radius: inherit;
+  background: conic-gradient(from 0deg, var(--ai-accent), transparent 35%, var(--ai-accent) 70%, transparent);
+  filter: blur(14px);
+  opacity: 0;
+  transition: opacity var(--ai-dur, 400ms) ease;
+  pointer-events: none;
+}
+
+.ai-glow:focus-within::before {
+  opacity: var(--ai-intensity, 0.8);
+}
+
+.ai-glow-input {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--ai-border);
+  border-radius: inherit;
+  background: var(--ai-surface);
+  color: var(--ai-fg);
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+}
+
+.ai-glow-input:focus {
+  border-color: var(--ai-accent);
+}
+
+/* Underline draw: a line grows out from the centre on focus. */
+.ai-underline {
+  position: relative;
+  width: min(100%, 320px);
+}
+
+.ai-underline-input {
+  width: 100%;
+  padding: 12px 2px;
+  border: 0;
+  border-bottom: 1px solid var(--ai-border);
+  background: transparent;
+  color: var(--ai-fg);
+  font: inherit;
+  font-size: 20px;
+  outline: none;
+}
+
+.ai-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--ai-accent);
+  transform: scaleX(0);
+  transition: transform var(--ai-dur, 600ms) var(--ai-ease-out);
+  pointer-events: none;
+}
+
+.ai-underline:focus-within::after {
+  transform: scaleX(1);
+}
+
+/* Morph search: a round icon button grows into a search field. */
+.ai-morph {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  overflow: hidden;
+  border: 1px solid var(--ai-border);
+  border-radius: var(--ai-radius, 999px);
+  background: var(--ai-surface);
+}
+
+.ai-morph-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ai-fg);
+  cursor: pointer;
+}
+
+.ai-morph-btn:focus-visible,
+.ai-morph-input:focus-visible {
+  outline: 2px solid var(--ai-focus);
+  outline-offset: -2px;
+}
+
+.ai-morph-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ai-morph-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0 16px 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--ai-fg);
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+  transition: opacity var(--ai-dur, 300ms) ease;
+}
+
+/* Rotating placeholder: the hint cycles while the field is empty. */
+.ai-rot {
+  position: relative;
+  width: min(100%, 360px);
+}
+
+.ai-rot-input {
+  width: 100%;
+  padding: 16px 20px;
+  border: 1px solid var(--ai-border);
+  border-radius: var(--ai-radius, 999px);
+  background: var(--ai-surface);
+  color: var(--ai-fg);
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+}
+
+.ai-rot-input:focus {
+  border-color: var(--ai-focus);
+}
+
+.ai-rot-ghost {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  overflow: hidden;
+  color: var(--ai-muted);
+  font-size: 16px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}

@@ -1,0 +1,218 @@
+/* ARCHI UI — navigation. */
+.ai-nav {
+  margin: 0;
+}
+
+.ai-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ai-nav-btn {
+  position: relative;
+  isolation: isolate;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: var(--ai-radius, 999px);
+  background: transparent;
+  color: var(--ai-muted);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.ai-nav-btn[aria-current="page"],
+.ai-nav-btn:hover,
+.ai-nav-btn:focus-visible {
+  color: var(--ai-fg);
+}
+
+.ai-nav-btn:focus-visible {
+  outline: 2px solid var(--ai-focus);
+  outline-offset: 2px;
+}
+
+.ai-nav-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--ai-surface);
+  border: 1px solid var(--ai-border);
+}
+
+.ai-nav-underline {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ai-accent);
+}
+
+/* Pill nav: the active pill is shared across items via layoutId. */
+.ai-pill-nav {
+  display: inline-block;
+  padding: 6px;
+  border: 1px solid var(--ai-border);
+  border-radius: 999px;
+  background: var(--ai-bg);
+}
+
+/* Floating dock */
+.ai-dock {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--ai-border);
+  border-radius: var(--ai-radius, 22px);
+  background: var(--ai-surface);
+}
+
+.ai-dock-btn {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--ai-bg);
+  color: var(--ai-fg);
+  cursor: pointer;
+  transform-origin: bottom center;
+}
+
+.ai-dock-btn:focus-visible {
+  outline: 2px solid var(--ai-focus);
+  outline-offset: 3px;
+}
+
+.ai-dock-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ai-dock-tip {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--ai-fg);
+  color: var(--ai-bg);
+  font-size: 12px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.ai-dock-item:hover .ai-dock-tip,
+.ai-dock-item:focus-within .ai-dock-tip {
+  opacity: 1;
+}
+
+.ai-dock-item {
+  position: relative;
+  display: flex;
+}
+
+/* Reveal menu: a full-area overlay that opens from the toggle. */
+.ai-reveal-toggle {
+  display: inline-grid;
+  place-items: center;
+  gap: 6px;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--ai-border);
+  border-radius: 999px;
+  background: var(--ai-surface);
+  color: var(--ai-fg);
+  cursor: pointer;
+  position: relative;
+  z-index: 3;
+}
+
+.ai-reveal-toggle:focus-visible {
+  outline: 2px solid var(--ai-focus);
+  outline-offset: 2px;
+}
+
+.ai-reveal-bars {
+  position: relative;
+  width: 18px;
+  height: 12px;
+}
+
+.ai-reveal-bars > span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform var(--ai-dur, 300ms) var(--ai-ease-out), top var(--ai-dur, 300ms) var(--ai-ease-out);
+}
+
+.ai-reveal-bars > span:first-child {
+  top: 0;
+}
+
+.ai-reveal-bars > span:last-child {
+  top: 10px;
+}
+
+.ai-reveal-toggle[aria-expanded="true"] .ai-reveal-bars > span:first-child {
+  top: 5px;
+  transform: rotate(45deg);
+}
+
+.ai-reveal-toggle[aria-expanded="true"] .ai-reveal-bars > span:last-child {
+  top: 5px;
+  transform: rotate(-45deg);
+}
+
+.ai-reveal-menu {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  padding: 32px;
+  background: var(--ai-accent);
+  color: var(--ai-accent-fg);
+}
+
+.ai-reveal-menu ul {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ai-reveal-menu a {
+  display: block;
+  padding: 4px 0;
+  color: inherit;
+  font-size: clamp(28px, 6vw, 52px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  text-decoration: none;
+  line-height: 1.15;
+}
+
+.ai-reveal-menu a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}

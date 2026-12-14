@@ -1,0 +1,165 @@
+/* ARCHI UI — buttons. Shared base plus per-variant rules. */
+.ai-btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  padding: 14px 26px;
+  border: 1px solid var(--ai-border);
+  border-radius: var(--ai-radius, 999px);
+  background: var(--ai-surface);
+  color: var(--ai-fg);
+  font: inherit;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  cursor: pointer;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.ai-btn:focus-visible {
+  outline: 2px solid var(--ai-focus);
+  outline-offset: 3px;
+}
+
+/* Magnetic: the element follows the pointer (motion), so only the colour changes here. */
+.ai-magnetic {
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+@media (hover: hover) {
+  .ai-magnetic:hover {
+    color: var(--ai-accent-fg);
+    border-color: var(--ai-accent);
+    background: var(--ai-accent);
+  }
+}
+
+/* Shine: a light band sweeps across on hover or keyboard focus. */
+.ai-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform var(--ai-dur, 700ms) var(--ai-ease-out);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .ai-shine:hover::after {
+    transform: translateX(120%);
+  }
+}
+
+.ai-shine:focus-visible::after {
+  transform: translateX(120%);
+}
+
+/* Ripple: a circle spawns at the click point and fades out. */
+.ai-ripple-dot {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.25;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  animation: ai-ripple-grow var(--ai-dur, 600ms) var(--ai-ease-out) forwards;
+}
+
+@keyframes ai-ripple-grow {
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+/* Slide icon: the label slides up and the arrow slides in. */
+.ai-slide {
+  gap: 0.5em;
+  padding-right: 20px;
+}
+
+.ai-slide-label {
+  display: inline-block;
+  height: 1.2em;
+  overflow: hidden;
+  line-height: 1.2em;
+}
+
+.ai-slide-label > span {
+  display: block;
+  height: 1.2em;
+  transition: transform var(--ai-dur, 500ms) var(--ai-ease-out);
+}
+
+.ai-slide-icon {
+  position: relative;
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+  flex: none;
+}
+
+.ai-slide-icon > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform var(--ai-dur, 500ms) var(--ai-ease-out);
+}
+
+.ai-slide-icon > svg:last-child {
+  transform: translateX(-100%);
+}
+
+@media (hover: hover) {
+  .ai-slide:hover .ai-slide-label > span {
+    transform: translateY(-100%);
+  }
+
+  .ai-slide:hover .ai-slide-icon > svg:first-child {
+    transform: translateX(100%);
+  }
+
+  .ai-slide:hover .ai-slide-icon > svg:last-child {
+    transform: translateX(0);
+  }
+}
+
+/* Pulse CTA: a ring radiates from the button forever, paused when off screen. */
+.ai-pulse {
+  overflow: visible;
+  border: 0;
+  background: var(--ai-accent);
+  color: var(--ai-accent-fg);
+  font-size: 1.05rem;
+}
+
+.ai-pulse::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--ai-accent);
+  animation: ai-pulse-ring var(--ai-dur, 1600ms) cubic-bezier(0.2, 0.6, 0.3, 1) infinite;
+  pointer-events: none;
+}
+
+@keyframes ai-pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(var(--ai-scale, 1.6));
+    opacity: 0;
+  }
+}

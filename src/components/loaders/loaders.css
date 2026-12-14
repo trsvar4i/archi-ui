@@ -1,0 +1,147 @@
+/* ARCHI UI — loaders and progress indicators. All loaders announce role="status" with a label. */
+.ai-loader {
+  display: inline-block;
+  color: var(--ai-fg);
+}
+
+/* Lattice: a square grid that pulses in a diagonal wave. */
+.ai-lattice {
+  display: grid;
+  gap: 6px;
+}
+
+.ai-lattice-cell {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--ai-accent);
+  animation: ai-lattice-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes ai-lattice-pulse {
+  0%,
+  100% {
+    transform: scale(0.35);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Gooey: two blobs merge and separate through an SVG goo filter. */
+.ai-gooey {
+  width: 120px;
+  height: 120px;
+}
+
+.ai-goo-blob {
+  fill: var(--ai-accent);
+  animation: ai-goo-orbit var(--ai-dur, 1600ms) ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ai-goo-blob:nth-child(2) {
+  animation-direction: reverse;
+}
+
+@keyframes ai-goo-orbit {
+  0%,
+  100% {
+    transform: translateX(-22px);
+  }
+  50% {
+    transform: translateX(22px);
+  }
+}
+
+/* Wave spinner: bars scale in sequence. */
+.ai-wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 40px;
+}
+
+.ai-wave-bar {
+  display: block;
+  width: 6px;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ai-accent);
+  transform-origin: center;
+  animation: ai-wave-scale var(--ai-dur, 1000ms) ease-in-out infinite;
+}
+
+@keyframes ai-wave-scale {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+/* Orbit: dots circle a centre point. */
+.ai-orbit {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  animation: ai-orbit-spin var(--ai-dur, 1800ms) linear infinite;
+}
+
+.ai-orbit-arm {
+  position: absolute;
+  inset: 0;
+}
+
+.ai-orbit-dot {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border-radius: 50%;
+  background: var(--ai-accent);
+}
+
+@keyframes ai-orbit-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Text dots: three dots fade in turn after a label. */
+.ai-dots-text {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: 16px;
+  letter-spacing: 0.04em;
+}
+
+.ai-dots-dot {
+  display: inline-block;
+  width: 0.28em;
+  height: 0.28em;
+  margin-left: 0.18em;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.2;
+  animation: ai-dot-blink var(--ai-dur, 1200ms) ease-in-out infinite;
+}
+
+@keyframes ai-dot-blink {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-0.18em);
+  }
+}
