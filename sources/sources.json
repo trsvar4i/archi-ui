@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Magic UI",
+    "url": "https://magicui.design/",
+    "license": "MIT",
+    "mode": "vendored-or-cli",
+    "priority": "high",
+    "notes": "Safe to curate with MIT notice retained. Prefer shadcn registry installation for updates."
+  },
+  {
+    "name": "Motion Primitives",
+    "url": "https://motion-primitives.com/",
+    "license": "MIT",
+    "mode": "vendored-or-cli",
+    "priority": "high",
+    "notes": "Good source for text, dialogs, accordions, tilt, magnetic and transition primitives."
+  },
+  {
+    "name": "Animate UI",
+    "url": "https://animate-ui.com/",
+    "license": "MIT",
+    "mode": "package-or-cli",
+    "priority": "high",
+    "notes": "Prefer package/primitives integration instead of copying entire library."
+  },
+  {
+    "name": "React Bits",
+    "url": "https://www.reactbits.dev/",
+    "license": "MIT + Commons Clause",
+    "mode": "reference-only",
+    "priority": "high",
+    "notes": "Do not redistribute bundled source as a standalone component library. Store metadata/installer references and install into end projects when needed."
+  },
+  {
+    "name": "Aceternity UI",
+    "url": "https://ui.aceternity.com/",
+    "license": "Aceternity custom license",
+    "mode": "reference-only",
+    "priority": "high",
+    "notes": "Free components can be used in end products, but source redistribution as a component library is restricted. Use registry references, not vendored redistribution."
+  }
+]
