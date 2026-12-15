@@ -1,0 +1,1 @@
+import { useState } from "react";export function StepBreadcrumbs(){const [n,setN]=useState(1);return <div className="ax-crumb-demo"><div className="ax-crumb">{["Brief","Build","Ship"].map((x,i)=><button key={x} className="ax-chip" aria-pressed={n===i} onClick={()=>setN(i)}>{i+1}. {x}</button>)}</div></div>}

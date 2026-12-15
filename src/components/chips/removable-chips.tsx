@@ -1,0 +1,1 @@
+import { useState } from "react";export function RemovableChips(){const [xs,setXs]=useState(["motion","responsive","a11y"]);return <div className="ax-chip-demo">{xs.map(x=><span className="ax-chip" key={x}>{x} <button aria-label={`Remove ${x}`} onClick={()=>setXs(xs.filter(y=>y!==x))}>×</button></span>)}</div>}

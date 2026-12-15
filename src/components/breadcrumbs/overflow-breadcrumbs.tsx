@@ -1,0 +1,1 @@
+export function OverflowBreadcrumbs(){return <div className="ax-crumb-demo"><nav className="ax-crumb" aria-label="Breadcrumb"><a href="#">ARCHI</a><b>›</b><button className="ax-chip">+4</button><b>›</b><a href="#">Components</a></nav></div>}

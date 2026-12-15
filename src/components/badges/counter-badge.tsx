@@ -1,0 +1,1 @@
+import { useState } from "react";export function CounterBadge(){const [n,setN]=useState(3);return <div className="ax-badge-demo"><button className="ax-badge" onClick={()=>setN(n+1)}>Updates <b>{n}</b></button></div>}

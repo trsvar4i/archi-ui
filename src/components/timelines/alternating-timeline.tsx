@@ -1,0 +1,1 @@
+export function AlternatingTimeline(){return <div className="ax-timeline-demo"><div className="ax-timeline">{["Idea","Prototype","System"].map((x,i)=><div className="ax-timeline__item" key={x} style={{marginLeft:i%2?28:0}}><strong>{x}</strong><span>Milestone 0{i+1}</span></div>)}</div></div>}

@@ -1,0 +1,1 @@
+import { useState } from "react";export function SegmentedBarProgress(){const [n,setN]=useState(3);return <div className="ax-progress-demo"><div><div className="ax-steps">{[0,1,2,3,4].map(i=><i key={i} data-on={i<n}/>)}</div><button className="ax-dialog-trigger" onClick={()=>setN(n===5?1:n+1)} style={{marginTop:14}}>Advance</button></div></div>}

@@ -1,0 +1,1 @@
+import { motion } from "motion/react";export function MagneticChips(){return <div className="ax-chip-demo">{["Hover","Focus","Press"].map(x=><motion.button key={x} className="ax-chip" whileHover={{y:-4,scale:1.05}}>{x}</motion.button>)}</div>}

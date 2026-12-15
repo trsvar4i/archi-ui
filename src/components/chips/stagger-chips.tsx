@@ -1,0 +1,1 @@
+import { motion } from "motion/react";export function StaggerChips(){return <div className="ax-chip-demo">{["01","02","03","04"].map((x,i)=><motion.span key={x} className="ax-chip" initial={{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{delay:i*.12}}>{x}</motion.span>)}</div>}

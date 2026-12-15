@@ -1,0 +1,1 @@
+import { useState } from "react";export function MorphSelect(){const [v,setV]=useState("Motion");return <div className="ax-select-demo"><label>Morph select<select value={v} onChange={e=>setV(e.target.value)}><option>Motion</option><option>CSS</option><option>Canvas</option></select></label></div>}

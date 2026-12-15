@@ -1,0 +1,1 @@
+export function RichCardTooltip(){return <div className="ax-tooltip-demo"><button className="ax-tooltip-anchor">Preview profile<span className="ax-tooltip ax-tooltip--rich"><strong>ARCHI Studio</strong><br/>Interactive systems and motion.</span></button></div>}

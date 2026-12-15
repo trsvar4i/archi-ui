@@ -1,0 +1,1 @@
+export function GradientMeterProgress(){return <div className="ax-progress-demo"><div className="ax-progress-bar"><span style={{width:"82%",background:"linear-gradient(90deg,#bbf34f,#6c78ff)"}}/></div></div>}

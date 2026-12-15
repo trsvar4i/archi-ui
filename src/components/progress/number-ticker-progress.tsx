@@ -1,0 +1,1 @@
+import { useEffect,useState } from "react";export function NumberTickerProgress(){const [n,setN]=useState(0);useEffect(()=>{const id=setInterval(()=>setN(x=>x>=100?0:x+1),30);return()=>clearInterval(id)},[]);return <div className="ax-progress-demo"><strong style={{fontSize:42}}>{n}%</strong></div>}

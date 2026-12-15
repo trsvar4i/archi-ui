@@ -1,0 +1,1 @@
+import { useState } from "react";export function DismissibleBanner(){const [on,setOn]=useState(true);return <div className="ax-alert-demo">{on?<div className="ax-alert ax-alert--warning"><p>Reduced motion is enabled.</p><button onClick={()=>setOn(false)}>×</button></div>:<button className="ax-dialog-trigger" onClick={()=>setOn(true)}>Restore banner</button>}</div>}

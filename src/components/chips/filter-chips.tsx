@@ -1,0 +1,1 @@
+import { useState } from "react";export function FilterChips(){const [v,setV]=useState("All");return <div className="ax-chip-demo">{["All","Motion","CSS"].map(x=><button key={x} className="ax-chip" aria-pressed={v===x} onClick={()=>setV(x)}>{x}</button>)}</div>}

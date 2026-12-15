@@ -1,0 +1,1 @@
+import { useState } from "react";export function HorizontalTimeline(){const [n,setN]=useState(0);return <div className="ax-timeline-demo"><div className="ax-crumb">{["Brief","Design","Build","Launch"].map((x,i)=><button key={x} className="ax-chip" aria-pressed={i===n} onClick={()=>setN(i)}>{x}</button>)}</div></div>}

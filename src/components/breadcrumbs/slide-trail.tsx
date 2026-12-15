@@ -1,0 +1,1 @@
+export function SlideTrail(){return <div className="ax-crumb-demo"><nav className="ax-crumb" aria-label="Breadcrumb"><a href="#">Home</a><b>/</b><a href="#">Library</a><b>/</b><a href="#">Motion</a></nav></div>}

@@ -1,0 +1,1 @@
+import { useState } from "react";export function StepsProgress(){const [n,setN]=useState(2);return <div className="ax-progress-demo"><div><div className="ax-steps">{[0,1,2,3].map(i=><i key={i} data-on={i<=n}/>)}</div><button className="ax-dialog-trigger" onClick={()=>setN(n===3?0:n+1)} style={{marginTop:14}}>Next step</button></div></div>}

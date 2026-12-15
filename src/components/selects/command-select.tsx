@@ -1,0 +1,1 @@
+import { useState } from "react";export function CommandSelect(){const [v,setV]=useState("Choose a command");return <div className="ax-select-demo"><label>Command select<select value={v} onChange={e=>setV(e.target.value)}><option>Choose a command</option><option>Replay all</option><option>Copy code</option><option>Open source</option></select></label></div>}

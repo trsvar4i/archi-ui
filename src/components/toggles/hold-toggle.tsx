@@ -1,0 +1,2 @@
+import { useState } from "react";
+export function HoldToggle(){const [progress,setProgress]=useState(0);return <div className="ax-toggle-demo"><button className="ax-toggle ax-toggle--neon" aria-label="Press and hold" aria-pressed={progress===100} onPointerDown={()=>setProgress(100)} onPointerUp={()=>setProgress(0)} onPointerLeave={()=>setProgress(0)}><span className="ax-toggle__knob"/></button><span>{progress?"Held":"Press and hold"}</span></div>}

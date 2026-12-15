@@ -1,0 +1,1 @@
+import { useState } from "react";export function ProgressAlert(){const [n,setN]=useState(0);return <div className="ax-alert-demo"><div className="ax-alert"><p>Building preview<br/><strong>{n}% complete</strong></p><button onClick={()=>setN(n>=100?0:n+20)}>Advance</button></div></div>}

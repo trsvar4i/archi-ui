@@ -1,0 +1,2 @@
+import { useState, type CSSProperties } from "react";
+export function FollowCursorTooltip(){const [pos,setPos]=useState({x:50,y:0});return <div className="ax-tooltip-demo" onPointerMove={e=>{const r=e.currentTarget.getBoundingClientRect();setPos({x:((e.clientX-r.left)/r.width)*100,y:e.clientY-r.top})}}><button className="ax-tooltip-anchor">Move pointer<span className="ax-tooltip ax-tooltip--cursor" style={{"--ax-x":`${pos.x}%`,"--ax-y":`${pos.y}px`} as CSSProperties}>Cursor-aware hint</span></button></div>}

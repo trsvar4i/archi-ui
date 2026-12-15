@@ -1,0 +1,1 @@
+import { useState } from "react";export function ActionAlert(){const [done,setDone]=useState(false);return <div className="ax-alert-demo"><div className="ax-alert"><p>{done?"Saved successfully.":"Save this component?"}</p><button onClick={()=>setDone(true)}>{done?"Done":"Save"}</button></div></div>}

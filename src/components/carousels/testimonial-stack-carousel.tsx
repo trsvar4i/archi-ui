@@ -1,0 +1,1 @@
+import { useState } from "react";export function TestimonialStackCarousel(){const [i,setI]=useState(0);const xs=["Make motion meaningful.","Keep the interface legible.","Ship the proof."];return <div className="ax-carousel-demo"><div className="ax-carousel__card"><p>“{xs[i]}”</p><button className="ax-dialog-trigger" onClick={()=>setI((i+1)%3)}>Next voice</button></div></div>}

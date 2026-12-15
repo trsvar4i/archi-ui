@@ -11,6 +11,18 @@ const loaders: Record<Category, () => Promise<DemoModule>> = {
   loaders: () => import("./loaders"),
   navigation: () => import("./navigation"),
   backgrounds: () => import("./backgrounds"),
+  tabs: () => import("./tabs"),
+  dialogs: () => import("./dialogs"),
+  tooltips: () => import("./tooltips"),
+  toggles: () => import("./toggles"),
+  selects: () => import("./selects"),
+  progress: () => import("./progress"),
+  carousels: () => import("./carousels"),
+  badges: () => import("./badges"),
+  breadcrumbs: () => import("./breadcrumbs"),
+  alerts: () => import("./alerts"),
+  chips: () => import("./chips"),
+  timelines: () => import("./timelines"),
 };
 
 const cache = new Map<Category, Promise<DemoModule>>();

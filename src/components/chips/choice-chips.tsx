@@ -1,0 +1,1 @@
+import { useState } from "react";export function ChoiceChips(){const [v,setV]=useState("Swiss");return <div className="ax-chip-demo">{["Swiss","Organic","Technical"].map(x=><button key={x} className="ax-chip" aria-pressed={v===x} onClick={()=>setV(x)}>◈ {x}</button>)}</div>}

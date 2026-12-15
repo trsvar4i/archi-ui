@@ -1,0 +1,1 @@
+import { useState } from "react";export function CursorTimeline(){const [x,setX]=useState(0);return <div className="ax-timeline-demo" onPointerMove={e=>setX(Math.round(e.nativeEvent.offsetX))}><div className="ax-timeline"><div className="ax-timeline__item"><strong>Cursor position {x}px</strong><span>Move across the track to inspect the moment.</span></div></div></div>}

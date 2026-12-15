@@ -1,0 +1,1 @@
+export function RevealTimeline(){return <div className="ax-timeline-demo"><div className="ax-timeline">{[["Research","Discover the shape."],["Compose","Choose the rhythm."],["Verify","Prove the interaction."]].map(x=><div className="ax-timeline__item" key={x[0]}><strong>{x[0]}</strong><span>{x[1]}</span></div>)}</div></div>}

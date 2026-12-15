@@ -1,0 +1,2 @@
+import { useState } from "react";
+export function VerticalRailTabs(){const [active,setActive]=useState(0);const items=["Motion","Layout","Signals"];return <div className="ax-tabs ax-tabs--vertical"><div className="ax-tabs__list">{items.map((item,i)=><button key={item} className="ax-tabs__button" aria-selected={active===i} onClick={()=>setActive(i)}>{item}</button>)}</div><p className="ax-tabs__panel">{["Motion should answer an action.","Structure makes the interface legible.","Signals show what changed."][active]}</p></div>}

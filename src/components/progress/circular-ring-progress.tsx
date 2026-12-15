@@ -1,0 +1,1 @@
+import type { CSSProperties } from "react";export function CircularRingProgress(){return <div className="ax-progress-demo"><div className="ax-ring" style={{"--ax-progress":"68%"} as CSSProperties}><span>68%</span></div></div>}

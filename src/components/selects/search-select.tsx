@@ -1,0 +1,1 @@
+import { useState } from "react";export function SearchSelect(){const [v,setV]=useState("");return <div className="ax-select-demo"><label>Search select<input value={v} onChange={e=>setV(e.target.value)} placeholder="Find a component…"/><span>{v?`Searching for ${v}`:"Type to search"}</span></label></div>}

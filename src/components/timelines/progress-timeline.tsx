@@ -1,0 +1,1 @@
+import { useState } from "react";export function ProgressTimeline(){const [n,setN]=useState(1);return <div className="ax-timeline-demo"><div className="ax-timeline">{["Plan","Build","Test"].map((x,i)=><button key={x} className="ax-chip" aria-pressed={i===n} onClick={()=>setN(i)}>{i<=n?"✓":"○"} {x}</button>)}</div></div>}

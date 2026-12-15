@@ -1,0 +1,1 @@
+import { useState } from "react";export function ToastStack(){const [n,setN]=useState(0);return <div className="ax-alert-demo"><button className="ax-dialog-trigger" onClick={()=>setN(n+1)}>Notify</button>{n>0&&<div className="ax-alert" style={{position:"absolute",bottom:12}}><p>Toast #{n} is ready.</p><button onClick={()=>setN(0)}>×</button></div>}</div>}

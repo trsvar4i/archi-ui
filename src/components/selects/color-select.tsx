@@ -1,0 +1,1 @@
+import { useState } from "react";export function ColorSelect(){const [v,setV]=useState("#bbf34f");return <div className="ax-select-demo"><label>Accent color<input type="color" value={v} onChange={e=>setV(e.target.value)} style={{minWidth:70,height:42,padding:3}}/></label></div>}

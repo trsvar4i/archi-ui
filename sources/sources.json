@@ -38,5 +38,37 @@
     "mode": "reference-only",
     "priority": "high",
     "notes": "Free components can be used in end products, but source redistribution as a component library is restricted. Use registry references, not vendored redistribution."
+  },
+  {
+    "name": "shadcn/ui",
+    "url": "https://ui.shadcn.com/docs/components",
+    "license": "MIT",
+    "mode": "reference-or-adapt",
+    "priority": "high",
+    "notes": "Use official primitives as accessible references or adapt with MIT notice retained. Do not treat third-party registries as official without checking the registry directory."
+  },
+  {
+    "name": "Watermelon UI",
+    "url": "https://registry.watermelon.sh/animated-components",
+    "license": "MIT (source claim; verify per component)",
+    "mode": "reference-or-adapt",
+    "priority": "high",
+    "notes": "Strong source for animated React patterns. Verify the concrete component page, dependencies and license before adapting source."
+  },
+  {
+    "name": "Magic UI",
+    "url": "https://magicui.design/docs/components",
+    "license": "to-be-verified per component",
+    "mode": "reference-only",
+    "priority": "medium",
+    "notes": "Use for visual inspiration and interaction research; do not vendor a component until its current license is confirmed."
+  },
+  {
+    "name": "Motion Primitives",
+    "url": "https://motion-primitives.com/",
+    "license": "MIT (source catalog claim; verify current repository)",
+    "mode": "reference-or-adapt",
+    "priority": "medium",
+    "notes": "Use for Motion transition patterns and state choreography; keep implementations lightweight and independent where possible."
   }
 ]

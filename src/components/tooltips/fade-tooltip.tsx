@@ -1,0 +1,1 @@
+export function FadeTooltip(){return <div className="ax-tooltip-demo"><button className="ax-tooltip-anchor">Hover or focus<span className="ax-tooltip">A quiet hint appears here.</span></button></div>}

@@ -1,0 +1,2 @@
+import { useState } from "react";import { motion } from "motion/react";
+export function MagneticTooltip(){const [on,setOn]=useState(false);return <div className="ax-tooltip-demo"><motion.button className="ax-tooltip-anchor" onHoverStart={()=>setOn(true)} onHoverEnd={()=>setOn(false)} animate={{x:on?4:0,y:on?-3:0}}>Move closer<span className="ax-tooltip">The label follows your intent.</span></motion.button></div>}
